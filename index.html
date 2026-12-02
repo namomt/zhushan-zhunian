@@ -24,18 +24,22 @@
     <progress id="reading-progress" value="0" max="100" aria-label="本篇閱讀進度"></progress>
   </header>
 
-  <dialog id="library" aria-labelledby="library-title">
-    <div class="panel-head"><h2 id="library-title">篇目</h2><button type="button" class="close-panel" id="close-library" aria-label="關閉篇目">關閉</button></div>
-    <div class="library-body">
-    <div class="library-tools">
-      <label for="search">搜尋篇名、作者或出處</label>
-      <div class="search-row"><input id="search" type="search" autocomplete="off" placeholder="輸入關鍵字"><button type="button" id="clear-search">清除</button></div>
-      <label for="category">分類</label>
-      <select id="category"><option value="">全部</option></select>
-      <p id="result-count" role="status" aria-atomic="true"></p>
+  <dialog id="library" aria-label="選篇">
+    <div class="library-header">
+      <div class="library-search">
+        <label class="visually-hidden" for="search">搜尋篇名、作者或出處</label>
+        <div class="search-row"><input id="search" type="search" autocomplete="off" placeholder="搜尋篇名、作者或出處"><button type="button" id="clear-search" aria-label="清除搜尋" hidden>×</button></div>
+      </div>
+      <div class="library-category">
+        <label class="visually-hidden" for="category">分類</label>
+        <select id="category"><option value="">全部分類</option></select>
+      </div>
+      <button type="button" id="close-library" aria-label="關閉選篇" autofocus>關閉</button>
     </div>
-    <nav id="document-list" aria-label="選擇篇目"></nav>
-    <p id="empty-results" hidden>找不到符合的篇目。請換個關鍵字或分類。</p>
+    <p id="result-count" role="status" aria-atomic="true"></p>
+    <div class="library-body">
+    <nav id="document-list" aria-label="選擇文章"></nav>
+    <p id="empty-results" hidden>找不到符合的內容。請換個關鍵字或分類。</p>
     </div>
   </dialog>
 
