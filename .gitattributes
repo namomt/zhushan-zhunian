@@ -1,0 +1,2 @@
+# Preserve the verified artifact bytes, including fonts and UTF-8 text.
+* -text

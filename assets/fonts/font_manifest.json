@@ -1,0 +1,121 @@
+{
+  "schema": "font_manifest.v2",
+  "date": "2026-12-01",
+  "family": "源雲明體 / GenWanMin TW",
+  "source": {
+    "kind": "TrueType Collection",
+    "files": [
+      "GenWanMin-R.ttc",
+      "GenWanMin-M.ttc",
+      "GenWanMin-SB.ttc"
+    ],
+    "collection_index": 0,
+    "face_names": [
+      "GenWanMin TW R",
+      "GenWanMin TW M",
+      "GenWanMin TW SB"
+    ],
+    "alternate_index_1": "GenWanMin JP（未使用）"
+  },
+  "source_license": {
+    "license": "SIL Open Font License 1.1",
+    "copyright": "Copyright 2014-2019 Adobe; GenWanMin by But Ko",
+    "official_repository": "https://github.com/ButTaiwan/genwan-font",
+    "official_license_file": "SIL_Open_Font_License_1.1.txt",
+    "bundled_license": "assets/fonts/SIL_Open_Font_License_1.1.txt"
+  },
+  "subset": {
+    "enabled": true,
+    "data_files": 41,
+    "data_glob": "data/01.json–data/41.json（不含 catalog.json）",
+    "source_text_unique_characters": 3742,
+    "requested_character_count": 3883,
+    "included_ranges": [
+      "U+0020–U+007E",
+      "U+3000–U+303F",
+      "U+FF01–U+FF65"
+    ],
+    "missing_codepoints": [
+      {
+        "codepoint": "U+1E63",
+        "character": "ṣ",
+        "fallback": "serif fallback"
+      },
+      {
+        "codepoint": "U+200B",
+        "character": "ZERO WIDTH SPACE",
+        "fallback": "not rendered; preserve in text"
+      }
+    ],
+    "verification": "subset WOFF2 cmap 對 3,883 個請求字元核對；三字重相同缺字 2 個"
+  },
+  "assets": [
+    {
+      "weight": "R",
+      "css_weight": 400,
+      "face_name": "GenWanMin TW R",
+      "source_file": "GenWanMin-R.ttc",
+      "source_collection_index": 0,
+      "source_sha256": "b8245b55aa14e49c82b03cfd063884b96ca9216dede5ec0260b07af1a21d0c44",
+      "file": "assets/fonts/GenWanMin-R.woff2",
+      "sha256": "3edad0dbbe15941759460e62ff15e94cd3b88bf2a3d44d35b10cc552cf55e593",
+      "bytes": 1635740,
+      "subset_glyphs": 4034
+    },
+    {
+      "weight": "M",
+      "css_weight": 500,
+      "face_name": "GenWanMin TW M",
+      "source_file": "GenWanMin-M.ttc",
+      "source_collection_index": 0,
+      "source_sha256": "ccba1dc8808471dfb7ddd149ff23ea71d49d4343808883a3486509216f385c98",
+      "file": "assets/fonts/GenWanMin-M.woff2",
+      "sha256": "c97563497322b8dfaa4d1ecfa471eaf1f92c33c99a00c39a3ab2a0ed3ee82601",
+      "bytes": 1646932,
+      "subset_glyphs": 4034
+    },
+    {
+      "weight": "SB",
+      "css_weight": 600,
+      "face_name": "GenWanMin TW SB",
+      "source_file": "GenWanMin-SB.ttc",
+      "source_collection_index": 0,
+      "source_sha256": "e789eb73f6dcf4eca4dd5a13d9dae663a7f015bb2dc7dba1f1a7d41bc6bbf200",
+      "file": "assets/fonts/GenWanMin-SB.woff2",
+      "sha256": "cb9c2552ec82a4c5cda64dbcffd31336301b03d5f95fd7c1d50e23731d93a936",
+      "bytes": 1647584,
+      "subset_glyphs": 4034
+    }
+  ],
+  "css_guidance": {
+    "family": "GenWanMin TW",
+    "format": "woff2",
+    "roles": {
+      "body": {
+        "weight": 500,
+        "label": "源雲明體 M"
+      },
+      "title_and_emphasis": {
+        "weight": 600,
+        "label": "源雲明體 SB"
+      },
+      "author_source_caption": {
+        "weight": 400,
+        "label": "源雲明體 R"
+      }
+    },
+    "fallback": "'Noto Serif TC', 'PMingLiU', serif",
+    "scriptural_quote_system_fallback": "'標楷體', 'DFKai-SB', 'BiauKai', serif"
+  },
+  "limitations": [
+    "僅打包一般源雲明體 TW 的 R/M/SB；TTC index 1 的 JP face 未使用。",
+    "本版為 data/01.json–data/41.json 字集子集；U+1E63 與 U+200B 依記錄使用 fallback／不列印。",
+    "WOFF2 是從一般 GenWanMin TW TTC index 0 轉換並子集化，未使用 Bpmf 注音版。",
+    "不散佈 Windows 標楷體 kaiu.ttf；經典／法語請使用 CSS 系統字型 fallback。",
+    "輸出資產須與 SIL_Open_Font_License_1.1.txt 一起保留；不得單獨販售字型檔。"
+  ],
+  "verification": {
+    "converter": "Python 3.12 + fontTools 4.63.0 + Brotli",
+    "checked": "TTCollection index 0；nameID 1/4/6/16/17 為 GenWanMin TW；OS/2 weights 400/500/600；WOFF2 cmap 與資料字元核對"
+  }
+}

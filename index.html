@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="竹山助念課程講稿與電子參考書。選篇閱讀，依裝置調整版面與文字大小。">
+  <title>竹山助念課程・閱讀</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script defer src="data/catalog.js"></script>
+  <script defer src="assets/reader.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#reading">跳到正文</a>
+  <header class="app-bar">
+    <button type="button" id="open-library" aria-controls="library" aria-expanded="false" aria-haspopup="dialog">選篇</button>
+    <div class="current-title" id="current-short">閱讀</div>
+    <nav class="toolbar-actions" aria-label="閱讀工具">
+      <button type="button" id="open-outline" aria-haspopup="dialog">段落</button>
+      <button type="button" id="open-zoom" popovertarget="zoom" aria-haspopup="dialog" aria-expanded="false">縮放</button>
+      <button type="button" id="open-settings" aria-haspopup="dialog">設定</button>
+    </nav>
+    <progress id="reading-progress" value="0" max="100" aria-label="本篇閱讀進度"></progress>
+  </header>
+
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="panel-head"><h2 id="library-title">篇目</h2><button type="button" class="close-panel" id="close-library" aria-label="關閉篇目">關閉</button></div>
+    <div class="library-body">
+    <div class="library-tools">
+      <label for="search">搜尋篇名、作者或出處</label>
+      <div class="search-row"><input id="search" type="search" autocomplete="off" placeholder="輸入關鍵字"><button type="button" id="clear-search">清除</button></div>
+      <label for="category">分類</label>
+      <select id="category"><option value="">全部</option></select>
+      <p id="result-count" role="status" aria-atomic="true"></p>
+    </div>
+    <nav id="document-list" aria-label="選擇篇目"></nav>
+    <p id="empty-results" hidden>找不到符合的篇目。請換個關鍵字或分類。</p>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <div class="reading-wrap">
+      <div id="message" role="status" aria-live="polite"></div>
+      <div id="load-error" hidden><p id="error-text"></p><button type="button" id="retry">重新讀取</button></div>
+      <div class="article-tools"><span id="current-category"></span></div>
+      <nav class="page-controls" aria-label="大字分頁" hidden><button type="button" data-part-prev>上一頁</button><span data-part-indicator></span><button type="button" data-part-next>下一頁</button></nav>
+      <article id="reading" tabindex="-1" aria-busy="true">
+        <header class="article-heading"><h1 id="article-title">正在讀取篇目</h1><p id="article-byline"></p></header>
+        <div id="article-body" class="reader-copy"></div>
+      </article>
+      <nav class="page-controls" aria-label="大字分頁" hidden><button type="button" data-part-prev>上一頁</button><span data-part-indicator></span><button type="button" data-part-next>下一頁</button></nav>
+      <nav id="article-nav" aria-label="連續閱讀"><button type="button" id="previous">上一篇</button><button type="button" id="back-top">回到開頭</button><button type="button" id="next">下一篇</button></nav>
+    </div>
+  </main>
+
+  <div id="zoom" popover="auto" role="dialog" aria-label="文字縮放">
+    <div class="zoom-caption"><label for="font-slider">文字大小</label><output id="font-size" for="font-slider">24px</output></div>
+    <input id="font-slider" type="range" min="8" max="200" step="1" value="24" aria-label="文字大小，8至200px">
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="panel-head"><h2 id="settings-title">設定</h2><button type="button" data-close="settings">關閉</button></div>
+    <label for="theme">畫面</label>
+    <select id="theme"><option value="system">跟隨系統</option><option value="light">明亮</option><option value="dark">夜間</option></select>
+  </dialog>
+
+  <dialog id="outline" aria-labelledby="outline-title"><div class="panel-head"><h2 id="outline-title">本篇段落</h2><button type="button" data-close="outline">關閉</button></div><nav id="outline-list" aria-label="跳到段落"></nav></dialog>
+  <noscript><p class="noscript">這個閱讀入口需要啟用 JavaScript 才能選取篇目。也可以使用附另套教材的 Word 或 PDF 閱讀。</p></noscript>
+</body>
+</html>

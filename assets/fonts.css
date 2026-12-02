@@ -1,0 +1,4 @@
+/* 源雲明體 TW；SIL OFL 1.1 授權及字型來源附在 fonts/。 */
+@font-face{font-family:"ReaderGenWan";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/GenWanMin-R.woff2") format("woff2")}
+@font-face{font-family:"ReaderGenWan";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/GenWanMin-M.woff2") format("woff2")}
+@font-face{font-family:"ReaderGenWan";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/GenWanMin-SB.woff2") format("woff2")}

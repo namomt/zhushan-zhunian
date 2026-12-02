@@ -1,0 +1,10 @@
+# Publish only the reader and its maintenance files.
+/*
+!/.gitignore
+!/.gitattributes
+!/.nojekyll
+!/README.md
+!/index.html
+!/更新資料包.py
+!/assets/
+!/data/
