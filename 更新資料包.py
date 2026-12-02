@@ -14,6 +14,13 @@ for item in catalog['items']:
     assert re.fullmatch(r'[0-9]{2,4}',ident),f'篇目ID必須是2–4位數字：{ident}'
     assert ident not in seen,f'重複篇目ID：{ident}'
     seen.add(ident)
+    if item.get('pdf'):
+        pdf=item['pdf']
+        assert not item.get('isReference'),f'{ident} 電子參考書不提供PDF'
+        assert pdf.get('file')==f'pdf/{ident}.pdf',f'{ident} PDF路徑與篇號不符'
+        pdf_source=ROOT/pdf['file']
+        assert pdf_source.is_file(),f'{ident} 缺少PDF檔案'
+        assert hashlib.sha256(pdf_source.read_bytes()).hexdigest()==pdf.get('sha256'),f'{ident} PDF雜湊不符，請核對Word匯出版後更新目錄'
     source=DATA/f'{ident}.json'
     doc=json.loads(source.read_text(encoding='utf-8-sig'))
     assert str(doc.get('id'))==ident and isinstance(doc.get('blocks'),list),f'{ident} 資料結構不完整'

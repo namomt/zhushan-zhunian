@@ -13,6 +13,7 @@
   let blockElements = [], lastPosition = {block:-1,ratio:0};
   let currentData=null,segments=[],segmentIndex=0,segmented=false;
   let zoomAnchor=null;
+  let pinchController=null;
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const cache = new Map(), pending = new Map();
   const headerHeight = () => document.querySelector('.app-bar').getBoundingClientRect().height;
@@ -36,33 +37,43 @@
     updateThemeButton();
     persist();
   }
-  function capturePosition() {
+  function capturePosition(viewportY=null) {
     if (!current || !blockElements.length) return {block:-1,ratio:0};
     if(scrollY<12)return segmentIndex>0?{block:segments[segmentIndex].start,ratio:0,atTop:true}:{block:-1,ratio:0};
-    const target = headerHeight() + 22;
+    const target = viewportY===null ? headerHeight()+22 : Math.max(headerHeight()+22,Math.min(innerHeight-24,viewportY));
     let lo=0, hi=blockElements.length-1, index=0;
     // scrollTo rounds to device pixels; a fractional glyph baseline must not
     // move an exact boundary anchor back into the preceding large-text page.
     while (lo<=hi) { const mid=(lo+hi)>>1; if (blockElements[mid].getBoundingClientRect().top<=target+2) {index=mid;lo=mid+1;} else hi=mid-1; }
     const rect=blockElements[index].getBoundingClientRect();
-    return {block:Number(blockElements[index].dataset.block),ratio:Math.max(0,Math.min(1,(target-rect.top)/Math.max(rect.height,1)))};
+    return {block:Number(blockElements[index].dataset.block),ratio:Math.max(0,Math.min(1,(target-rect.top)/Math.max(rect.height,1))),...(viewportY===null?{}:{viewportY:target})};
   }
   function restorePosition(position) {
     restoring=true;
     const node=position?$('b-'+position.block):null;
     if (!position || position.block<0 || !node || position.atTop) scrollTo(0,0);
-    else { const rect=node.getBoundingClientRect(); const bar=headerHeight()+22; scrollTo(0,scrollY+rect.top+rect.height*Math.max(0,Math.min(1,position.ratio||0))-bar); }
+    else { const rect=node.getBoundingClientRect(); const bar=Number.isFinite(position.viewportY)?Math.max(headerHeight()+22,Math.min(innerHeight-24,position.viewportY)):headerHeight()+22; scrollTo(0,scrollY+rect.top+rect.height*Math.max(0,Math.min(1,position.ratio||0))-bar); }
     requestAnimationFrame(()=>{ restoring=false; updateProgress(); });
   }
   function savePosition() { if (!current || restoring) return; lastPosition=capturePosition(); state.positions[current.id]=lastPosition; state.lastId=current.id; persist(); }
-  function changeSize(value,keepPosition=true) {
-    const anchor=keepPosition?(zoomAnchor||capturePosition()):null;
+  function changeSize(value,keepPosition=true,options={}) {
+    const anchor=keepPosition?(options.anchor||zoomAnchor||capturePosition()):null;
     state.size=clamp(value); document.documentElement.style.setProperty('--reader-size',state.size+'px');
     document.documentElement.classList.toggle('large-text',state.size>=96);
     $('font-size').value=state.size+'px'; $('font-slider').value=state.size;
-    $('font-slider').setAttribute('aria-valuetext',state.size+' 像素'); persist();
-    if(currentData && requiresPages()!==segmented)renderBody(anchor||{block:-1,ratio:0});
-    if (anchor) requestAnimationFrame(()=>restorePosition(anchor));
+    $('font-slider').setAttribute('aria-valuetext',state.size+' 像素');
+    if(options.persist!==false)persist();
+    // Keep the touched DOM nodes alive until both-finger resizing has ended.
+    if(!options.deferPages && currentData && requiresPages()!==segmented)renderBody(anchor||{block:-1,ratio:0});
+    if (anchor) { if(options.immediate)restorePosition(anchor);else requestAnimationFrame(()=>restorePosition(anchor)); }
+  }
+  function updateDownload(item=null) {
+    const link=$('download-pdf');
+    link.hidden=true;link.removeAttribute('href');link.removeAttribute('download');link.removeAttribute('aria-label');
+    const pdf=item?.pdf;
+    if(!pdf || item.isReference || pdf.file!==`pdf/${item.id}.pdf`)return;
+    link.href=pdf.file;link.download=pdf.filename;
+    link.setAttribute('aria-label',`下載〈${item.title}〉PDF`);link.hidden=false;
   }
   function updateProgress() {
     const rect=$('reading').getBoundingClientRect();
@@ -176,7 +187,8 @@
   async function selectItem(id,changeHash=false,focus=false,restoreSaved=true) {
     id=String(id);const item=catalog.find(x=>String(x.id)===id);
     if(!item){message('這個篇目不存在，請從選篇清單重新選擇。');return;}
-    savePosition();const token=++generation;retryId=id;
+    pinchController?.cancel();savePosition();const token=++generation;retryId=id;
+    updateDownload();
     $('reading').setAttribute('aria-busy','true');$('load-error').hidden=true;message(`正在讀取〈${item.title}〉…`);
     try {
       const data=await loadData(item);if(token!==generation)return;
@@ -188,7 +200,7 @@
       $('open-library').setAttribute('aria-label', `選擇文章，目前為${item.title}`);
       document.title=`${item.title}｜竹山助念課程`;
       const anchor=(restoreSaved && state.positions[id])||{block:-1,ratio:0};
-      renderBody(anchor);renderList();
+      renderBody(anchor);renderList();updateDownload(item);
       const index=catalog.indexOf(item);$('previous').disabled=index===0;$('next').disabled=index===catalog.length-1;
       $('reading').setAttribute('aria-busy','false');message('');state.lastId=id;persist();
       if(changeHash && location.hash!==`#${id}`)history.pushState({id},'',`#${id}`);
@@ -213,6 +225,16 @@
   changeSize(state.size,false);applyTheme(state.theme);
   if(!Array.isArray(catalog)||!catalog.length){$('article-title').textContent='無法讀取篇目清單';$('reading').setAttribute('aria-busy','false');message('請保留 data 與 assets 資料夾，並從完整資料夾中的 index.html 開啟。');return;}
   for(const item of catalog)item.id=String(item.id);
+  pinchController=window.ReaderPinch?.install({
+    surface:$('reading'),
+    canStart:()=>!!current && $('reading').getAttribute('aria-busy')==='false' && !document.querySelector('dialog[open]') && !$('zoom').matches(':popover-open'),
+    getSize:()=>state.size,
+    capture:capturePosition,
+    apply:(size,anchor)=>changeSize(size,true,{anchor,persist:false,immediate:true,deferPages:true}),
+    finish:anchor=>{changeSize(state.size,true,{anchor,immediate:true});requestAnimationFrame(savePosition);}
+  });
+  addEventListener('resize',()=>pinchController?.cancel());
+  addEventListener('pagehide',()=>pinchController?.cancel());
   for(const category of new Set(catalog.map(x=>x.category))){const option=document.createElement('option');option.value=category;option.textContent=category;$('category').append(option);}
   $('search').addEventListener('input',renderList);$('category').addEventListener('change',renderList);
   $('clear-search').addEventListener('click',()=>{$('search').value='';$('search').focus();renderList();});

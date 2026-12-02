@@ -1,5 +1,5 @@
 window.READER_CATALOG={
-  "version": "2026-12-02-published-content-v6",
+  "version": "2026-12-02-reader-v7",
   "generated_at": "2026-12-02T09:09:09.856874+00:00",
   "items": [
     {
@@ -15,7 +15,13 @@ window.READER_CATALOG={
       "source_sha256": "cb144819e97ab437f0d910e7166cadafade5f09a7f22923169dfe4758eb979e2",
       "data_sha256": "28b90a0950e50decdb28e7648f70cb5eb5cd2262d5d21f509cfd397cdc28ecb8",
       "characters": 2527,
-      "blocks": 33
+      "blocks": 33,
+      "pdf": {
+        "file": "pdf/01.pdf",
+        "filename": "01_提升自我無止境.pdf",
+        "pages": 5,
+        "sha256": "408eb1c0aad4a1b0aef945ef9b57f8c9e125ae81639da3c9a5d2a7388dabadd3"
+      }
     },
     {
       "id": "02",
@@ -30,7 +36,13 @@ window.READER_CATALOG={
       "source_sha256": "9aaa49f928b4ee82773a00d57b486e6cf4177fd3286ab6050b2306ab7ceea84c",
       "data_sha256": "d7d96f36ad2af37875a8223be02fb99b79fcba58c78c03eed3cde42b964c314d",
       "characters": 761,
-      "blocks": 11
+      "blocks": 11,
+      "pdf": {
+        "file": "pdf/02.pdf",
+        "filename": "02_居士能做弘法的事嗎.pdf",
+        "pages": 2,
+        "sha256": "f331c5c196f3fe452ae22e3997bdc2a57c38225f3473d8579a08bd05ad240bec"
+      }
     },
     {
       "id": "03",
@@ -45,7 +57,13 @@ window.READER_CATALOG={
       "source_sha256": "f3418dfa2ee1c3637333ae690c5a34d0b9d02fd85195c7770a983a80a518d780",
       "data_sha256": "5ad41f1d8b27e2626a9d44ed9cd0abd055a3f62c4d806fcb80695eeb24b5fde9",
       "characters": 1554,
-      "blocks": 13
+      "blocks": 13,
+      "pdf": {
+        "file": "pdf/03.pdf",
+        "filename": "03_受教與發心.pdf",
+        "pages": 3,
+        "sha256": "2c943970b46c022492315f62c58043c41b9a4d7c3fe15d901b5c309c3538cd84"
+      }
     },
     {
       "id": "04",
@@ -60,7 +78,13 @@ window.READER_CATALOG={
       "source_sha256": "d3062ddd506e1b9bff9716048d64ba8093ed3d136ce5888b5248653f02586005",
       "data_sha256": "e046e4bd309941651326ced7a2019970a9bfea6ec6c976bfc717431033ebb237",
       "characters": 11025,
-      "blocks": 193
+      "blocks": 193,
+      "pdf": {
+        "file": "pdf/04.pdf",
+        "filename": "04_學法十二防.pdf",
+        "pages": 22,
+        "sha256": "8f9d2616482d4a4299de248c94f10c6fb5a3b3a9d4424ef20c4171faf89b32a6"
+      }
     },
     {
       "id": "05",
@@ -75,7 +99,13 @@ window.READER_CATALOG={
       "source_sha256": "5ee9867449acb3545e8dc1d37331c7c5409c2a07a872c7e9606520b0f1daabdb",
       "data_sha256": "d3a2f223b4e0f4540f94f340a6d216f83846600ae59b7f62dfe84f4380cad191",
       "characters": 21170,
-      "blocks": 153
+      "blocks": 153,
+      "pdf": {
+        "file": "pdf/05.pdf",
+        "filename": "05_念佛人應有的基本觀念與心態.pdf",
+        "pages": 37,
+        "sha256": "0bbbc56c62b1e12a5f946fda75121f18ed7b16d6a5be6705d9e78aa830e80279"
+      }
     },
     {
       "id": "06",
@@ -90,7 +120,13 @@ window.READER_CATALOG={
       "source_sha256": "29a3fa36ce5e415b422fab746305949db81d2186d07bcb28aff4552eeb0da316",
       "data_sha256": "1eb4fbbb01ddeeaddc6720817b5ada0ba2d8ea424c95c53a22cb1863118a4576",
       "characters": 1648,
-      "blocks": 61
+      "blocks": 61,
+      "pdf": {
+        "file": "pdf/06.pdf",
+        "filename": "06_弘法十二不.pdf",
+        "pages": 5,
+        "sha256": "7c3aa7879d10ae44f182d7568e8ce422d93429b9e5ba3547e9fd0eb5523c1656"
+      }
     },
     {
       "id": "07",
@@ -105,7 +141,13 @@ window.READER_CATALOG={
       "source_sha256": "058a70b419257dfd5bee2af016bdc67894fa6f3182444306559a6a4689c09c97",
       "data_sha256": "e472c9dd35ed4a09b6d73a5a3d0b403ebab626c85a8dd2514ff564d28331fa6d",
       "characters": 1714,
-      "blocks": 36
+      "blocks": 36,
+      "pdf": {
+        "file": "pdf/07.pdf",
+        "filename": "07_醉心念佛不想弘法利生可以嗎.pdf",
+        "pages": 4,
+        "sha256": "1f62beb882ef1895238307d18baa364361bf2338641b1160f628fca75988b5d1"
+      }
     },
     {
       "id": "08",
@@ -120,7 +162,13 @@ window.READER_CATALOG={
       "source_sha256": "88632bc8326cd4f4b9d9fc3eb4420f5081cb3de89499dc063b403417ea993f36",
       "data_sha256": "1b477b2fe6a874200494de708d75d4510b3c9b59ea3835dfad8a69892f89c118",
       "characters": 1403,
-      "blocks": 12
+      "blocks": 12,
+      "pdf": {
+        "file": "pdf/08.pdf",
+        "filename": "08_弘法有障礙是法師個人的冤親債主嗎.pdf",
+        "pages": 3,
+        "sha256": "4ed3b75d18804bce54ef6597f43ddd6853ecf831d3513b16212881a49b7f677f"
+      }
     },
     {
       "id": "09",
@@ -135,7 +183,13 @@ window.READER_CATALOG={
       "source_sha256": "1f0664c2abf44f5e3e49cf3e9a106c0dc9e37e8fd4c7e7c9c22fcd26c7667f86",
       "data_sha256": "ee89113771cf414f9ddee7709bfe2c04db89134d6a429921bdeb6ec43a9fd438",
       "characters": 989,
-      "blocks": 23
+      "blocks": 23,
+      "pdf": {
+        "file": "pdf/09.pdf",
+        "filename": "09_弘法過程中的障礙是因為人事處理不當引起的嗎.pdf",
+        "pages": 3,
+        "sha256": "8b2bcc961da81054490b7d6346edbd882b18490c491d465a3e42d3b5c03c9623"
+      }
     },
     {
       "id": "10",
@@ -150,7 +204,13 @@ window.READER_CATALOG={
       "source_sha256": "27b783538cd26e6104b859d298cf7adda1d225c02199666aa8670e582f96b2ac",
       "data_sha256": "a3b144b98cf985fd7a688d2ba6d7169b9e056f9b554ae216eb8ec97680d7d700",
       "characters": 4576,
-      "blocks": 63
+      "blocks": 63,
+      "pdf": {
+        "file": "pdf/10.pdf",
+        "filename": "10_一線弘法人員如何慎待男女情感問題.pdf",
+        "pages": 9,
+        "sha256": "b2ddf52e8a66658d52266fa2aab25a22222ce901f755311012e202a935f75922"
+      }
     },
     {
       "id": "11",
@@ -165,7 +225,13 @@ window.READER_CATALOG={
       "source_sha256": "06139cfc82bc180b4fe835ef952edd183a53619a17d22f73ad57d8287ae6726a",
       "data_sha256": "f2e0826f3df8382275e6530f39a228c25a66ba08efe2182008f8d2b8fd6946b5",
       "characters": 690,
-      "blocks": 35
+      "blocks": 35,
+      "pdf": {
+        "file": "pdf/11.pdf",
+        "filename": "11_僧眾外出弘法共勉事項.pdf",
+        "pages": 2,
+        "sha256": "7177d9e8aa9dba067c53c1dee21ef58944a03788be640ff542e37dca605af9ec"
+      }
     },
     {
       "id": "12",
@@ -180,7 +246,13 @@ window.READER_CATALOG={
       "source_sha256": "edc4f66b51ec4550c22a722a4a14024c9c883e001ef1052115eddd6daa028d88",
       "data_sha256": "0d4982c10ae29745bd02f2a5be7818316bf29008421f83313f21142f9051e714",
       "characters": 6230,
-      "blocks": 103
+      "blocks": 103,
+      "pdf": {
+        "file": "pdf/12.pdf",
+        "filename": "12_淨土法義的修學次第與弘法原則.pdf",
+        "pages": 13,
+        "sha256": "9b79240bd087775a799fb8928df6d4945373d896a70732f0b8ca4abf590c2d91"
+      }
     },
     {
       "id": "13",
@@ -195,7 +267,13 @@ window.READER_CATALOG={
       "source_sha256": "f960769e78eb1d07210afae27c93128dda4ecdcd068e2863577866863ddd3fbd",
       "data_sha256": "91c3e56c1281bba1600ca1e7b02bc8d133892a93567f1edb36a8c8ba1e2d0398",
       "characters": 1690,
-      "blocks": 28
+      "blocks": 28,
+      "pdf": {
+        "file": "pdf/13.pdf",
+        "filename": "13_朵朵白蓮這本書能看嗎與只聽只看一人.pdf",
+        "pages": 4,
+        "sha256": "5d65dbd22b11df2f00454955ded650970da19a90d69232e35cc40237a5c16cf8"
+      }
     },
     {
       "id": "14",
@@ -210,7 +288,13 @@ window.READER_CATALOG={
       "source_sha256": "5acf8033c9c25d0758adb3cd7a0e7f8c101c8e35310f8f96372df1d825ccef7c",
       "data_sha256": "9f7e6a0ebe379a2566d7b61d496b5a8a1fb745901df9682ec8ec3ff9f3b96ac5",
       "characters": 5198,
-      "blocks": 119
+      "blocks": 119,
+      "pdf": {
+        "file": "pdf/14.pdf",
+        "filename": "14_報恩供等儀規可以代替講經說法勸人念佛嗎.pdf",
+        "pages": 11,
+        "sha256": "3aae99dac2d03d50e725558cfa95bcccab3bb02c1406addf648f8d9ce6fce4e8"
+      }
     },
     {
       "id": "15",
@@ -225,7 +309,13 @@ window.READER_CATALOG={
       "source_sha256": "18c3b0501b1f3f9d5c5074e506bbb34a958de7cc5b7fa8d34a7ff75f3bb5b862",
       "data_sha256": "57209817f37ccf2720acae83f875d48c70269c4e46a3686643b4dfcf6f729668",
       "characters": 8114,
-      "blocks": 127
+      "blocks": 127,
+      "pdf": {
+        "file": "pdf/15.pdf",
+        "filename": "15_助念根源經證.pdf",
+        "pages": 16,
+        "sha256": "093467efe5955f75ceab7c4076bc33f9abb0a9dfaeb7040d67948aff3158127d"
+      }
     },
     {
       "id": "16",
@@ -240,7 +330,13 @@ window.READER_CATALOG={
       "source_sha256": "d0000aec0800a1dfb55509de915bca6f8331a7878a956edcd5ececf1a4920db0",
       "data_sha256": "f1efced684a9cfd3620833a11b9c3d8af8c5c2c60e3964abba3c638c58ef6609",
       "characters": 11346,
-      "blocks": 173
+      "blocks": 173,
+      "pdf": {
+        "file": "pdf/16.pdf",
+        "filename": "16_讚發明助念德與重要環節.pdf",
+        "pages": 23,
+        "sha256": "1141ec94c96a8df10bef247c7ad1cbc76fdc313bf9bafc7279a286e2c6bc05e7"
+      }
     },
     {
       "id": "17",
@@ -255,7 +351,13 @@ window.READER_CATALOG={
       "source_sha256": "f58d0c547d9288b942569ce3392ec675fba91ab1621837006d82d4b1442e919c",
       "data_sha256": "0334aa9e5b46bb32020a866dc63b4d2120469011d9e4f8d1bfbccf16a7a6fd9c",
       "characters": 3194,
-      "blocks": 21
+      "blocks": 21,
+      "pdf": {
+        "file": "pdf/17.pdf",
+        "filename": "17_往生要集問答.pdf",
+        "pages": 6,
+        "sha256": "e715d7feab4cffd8d51b01645dac116f8e643e748f22d93ee96a0dc7b9da31c5"
+      }
     },
     {
       "id": "18",
@@ -270,7 +372,13 @@ window.READER_CATALOG={
       "source_sha256": "74cb14dc2f99619449db9695c49873c391fc3eed33d3cf85ac283be3aff32405",
       "data_sha256": "0ed9db45329f73bd4a45bc4dc5be810e6f5532aa1ea4614f92519fae3b72b92f",
       "characters": 15254,
-      "blocks": 123
+      "blocks": 123,
+      "pdf": {
+        "file": "pdf/18.pdf",
+        "filename": "18_觀經下品下生的顯示.pdf",
+        "pages": 27,
+        "sha256": "e0209268c50b37011208d9e128b8c2782c7cb29fcd4f1903f13ec1393fd3b8cc"
+      }
     },
     {
       "id": "19",
@@ -285,7 +393,13 @@ window.READER_CATALOG={
       "source_sha256": "041e9c7aea78d249be021353ba45880b63a182082ad30ef86c91dac121544123",
       "data_sha256": "70909660df52eb43357b2f4a633751c5a146542d084cb4096881d1cddbce7065",
       "characters": 3834,
-      "blocks": 43
+      "blocks": 43,
+      "pdf": {
+        "file": "pdf/19.pdf",
+        "filename": "19_下品下生的彰顯.pdf",
+        "pages": 7,
+        "sha256": "48dc7549013ff3e5577dcff81c5860048da2503e069b6ae43436dc68d0c97a53"
+      }
     },
     {
       "id": "20",
@@ -300,7 +414,13 @@ window.READER_CATALOG={
       "source_sha256": "ba6f8b59b5111c93bb095ef8b2c39447122995e2cda087489b8de5de40d40f1d",
       "data_sha256": "467a56627e859d9556c3dbb151cf2a4ae31b7523193ad41df375c50dfd521fd9",
       "characters": 2961,
-      "blocks": 30
+      "blocks": 30,
+      "pdf": {
+        "file": "pdf/20.pdf",
+        "filename": "20_不可自期臨終瑞相.pdf",
+        "pages": 6,
+        "sha256": "0c615391c46499a4e381fec2820dffd821c636abc9123994a56b74c0554b6e09"
+      }
     },
     {
       "id": "21",
@@ -315,7 +435,13 @@ window.READER_CATALOG={
       "source_sha256": "40ac89678bbe63051f5cfab5a7fc6ba587f21e3bf0d0c3ff7b692a0476a30825",
       "data_sha256": "222ff2c46533bb37a9d3415eccedb78aed206fe45f70540a28a313c404177aaf",
       "characters": 3312,
-      "blocks": 53
+      "blocks": 53,
+      "pdf": {
+        "file": "pdf/21.pdf",
+        "filename": "21_念佛功超定散論與念佛置下品四意.pdf",
+        "pages": 7,
+        "sha256": "7d7f3b78a47336c3c1b3f614eb71fc5a9373ca05cfae48ad5a4ae997caf78aa9"
+      }
     },
     {
       "id": "22",
@@ -330,7 +456,13 @@ window.READER_CATALOG={
       "source_sha256": "7cdf42b915e2be88c43b589bd3cf982b971641a97ce187511ece1932be3c4ce7",
       "data_sha256": "484a0fc354989788df653bf2776982ff0a543a3f73b85327d1695274f8f74056",
       "characters": 28287,
-      "blocks": 400
+      "blocks": 400,
+      "pdf": {
+        "file": "pdf/22.pdf",
+        "filename": "22_安樂集問答一至三.pdf",
+        "pages": 54,
+        "sha256": "4e3ff1041741a521bc0a88a3f975590a748959732966c58fc95b44e60acf55c6"
+      }
     },
     {
       "id": "23",
@@ -345,7 +477,13 @@ window.READER_CATALOG={
       "source_sha256": "7bbf7fb3e474175511fd4ad25dc4dd8dc0343e270e8a40ce8d8711cd84cd519f",
       "data_sha256": "a4f3d5696f7d0d5f172c3a0c79ac39c4cc10bd92a737727e419a1f9bf5ef34b2",
       "characters": 1324,
-      "blocks": 52
+      "blocks": 52,
+      "pdf": {
+        "file": "pdf/23.pdf",
+        "filename": "23_往生淨土之義.pdf",
+        "pages": 4,
+        "sha256": "2bc1d683053f2626dbc6fdcc61fbd51a5241b9efd7fca29439ddd00eb3a4402b"
+      }
     },
     {
       "id": "24",
@@ -360,7 +498,13 @@ window.READER_CATALOG={
       "source_sha256": "db4d934d36e5f4eb5ce035efdc3b4f020de0175894d57b38b523f94a05009626",
       "data_sha256": "2e7bc7700cbfd1bc8162f25c26309fd35363dee94ec15772773a44cc217ef286",
       "characters": 10970,
-      "blocks": 174
+      "blocks": 174,
+      "pdf": {
+        "file": "pdf/24.pdf",
+        "filename": "24_生命無常三根本.pdf",
+        "pages": 21,
+        "sha256": "b8d36aefd0ffd87a8cd91a3422464520a6761156d2b6155db9d4b1fbff52da96"
+      }
     },
     {
       "id": "25",
@@ -375,7 +519,13 @@ window.READER_CATALOG={
       "source_sha256": "22a5ec077e5f680db544aec21e769be1b7041791b13219b265abc94fe249b4b3",
       "data_sha256": "02a6aa5fad8ee20a6702b60ccf1aac349c35fe8452f3b584c2a613920a1a2d31",
       "characters": 3856,
-      "blocks": 41
+      "blocks": 41,
+      "pdf": {
+        "file": "pdf/25.pdf",
+        "filename": "25_助念與超薦.pdf",
+        "pages": 7,
+        "sha256": "987b54af5f8cf1642a8349b567325661718a987864d57fd8e60daa24b4dc7e18"
+      }
     },
     {
       "id": "26",
@@ -390,7 +540,13 @@ window.READER_CATALOG={
       "source_sha256": "67e7548be4a647c51f78c0ff06c06d456d10b4693a1b8587c991007c88333965",
       "data_sha256": "7f57b60ac3645c5764a60756a26be18b7ae38199ffe7b06ca32ce82eff1a8515",
       "characters": 7862,
-      "blocks": 43
+      "blocks": 43,
+      "pdf": {
+        "file": "pdf/26.pdf",
+        "filename": "26_臨終的殷切勸導叮囑 陳文忠老居士.pdf",
+        "pages": 13,
+        "sha256": "719829929b09df09184032fd98fc6769b07a24d79ce9d940bbd76ba99d46477f"
+      }
     },
     {
       "id": "27",
@@ -405,7 +561,13 @@ window.READER_CATALOG={
       "source_sha256": "65db7be6f6e6f33acad6ac3f955e0ecda3140349f049794754b461152d8f3d10",
       "data_sha256": "4401ab6fe0a75a2ff224dad94fb8b3d10745dbb92ebf58e0d608a714815c9c70",
       "characters": 3309,
-      "blocks": 25
+      "blocks": 25,
+      "pdf": {
+        "file": "pdf/27.pdf",
+        "filename": "27_娑婆旅程盡辭別歸蓮鄉 賴母頭七開示.pdf",
+        "pages": 6,
+        "sha256": "223fc0b6c4285a0f08af550c523491112ebb8712710486fc62c931cac18ab81b"
+      }
     },
     {
       "id": "28",
@@ -420,7 +582,13 @@ window.READER_CATALOG={
       "source_sha256": "6f9a9da2fe91e99059749ec6b2107a89b58a962081486d9a82150d730d84bb67",
       "data_sha256": "18284ae0e3aba8c17b6da9e01f9975899c73a1258f57fd7e85b6669b35b43cc3",
       "characters": 4313,
-      "blocks": 29
+      "blocks": 29,
+      "pdf": {
+        "file": "pdf/28.pdf",
+        "filename": "28_信順彌陀救度 追思紀念法會開示.pdf",
+        "pages": 8,
+        "sha256": "dcfb9f3909103d8887588e08766dcb7a5afa068393c6009eb9e6d018d5b86b5b"
+      }
     },
     {
       "id": "29",
@@ -435,7 +603,13 @@ window.READER_CATALOG={
       "source_sha256": "3d258f41cf66f0ea40df52ca3968c211b8c19a5182a434c797c53ef8a1b2f214",
       "data_sha256": "a09fbaf1fd3f45a27a3f0ba2374ad52ad698566bc6a89cd6f6cc4a8e1b052cb5",
       "characters": 6309,
-      "blocks": 37
+      "blocks": 37,
+      "pdf": {
+        "file": "pdf/29.pdf",
+        "filename": "29_為淨順同修助念開示 國語與閩南語.pdf",
+        "pages": 11,
+        "sha256": "e79f61bf3130c2aa53ade6d99136182094d855ce424522c4cfc070017d91198c"
+      }
     },
     {
       "id": "30",
@@ -450,7 +624,13 @@ window.READER_CATALOG={
       "source_sha256": "8426bcd9334513028d9deedff5d5515facaa8e1d8713567a9fc44be05369c3f2",
       "data_sha256": "1e7ab88a22ed0579db710e39b09c578ad6db6478d28ac612948580fec3177d97",
       "characters": 2564,
-      "blocks": 43
+      "blocks": 43,
+      "pdf": {
+        "file": "pdf/30.pdf",
+        "filename": "30_為佛念居士開示.pdf",
+        "pages": 5,
+        "sha256": "96c138297a7b5b86020edd728fe3373a584b1383872189a058f8ace2a71f58cc"
+      }
     },
     {
       "id": "35",
@@ -465,7 +645,13 @@ window.READER_CATALOG={
       "source_sha256": "96b1e52c28c31a2144bffd24cd53ddf7e13d91a09db96f11da1c6401f366a918",
       "data_sha256": "277a8d35798e5a6bd553148182bd829e3524e178c729ec628f83c72e16e1e605",
       "characters": 3506,
-      "blocks": 69
+      "blocks": 69,
+      "pdf": {
+        "file": "pdf/35.pdf",
+        "filename": "35_居士能做弘法的事嗎 既有解說問答.pdf",
+        "pages": 8,
+        "sha256": "1de18db88ec169ae9ddf417b0df21daa4538a1b7f1f878cb422f7426151d61ea"
+      }
     },
     {
       "id": "36",
@@ -480,7 +666,13 @@ window.READER_CATALOG={
       "source_sha256": "2127dfafe3e11e29fc7b6ff843eca267d1f219e77d7e1d48f82fff064152f402",
       "data_sha256": "fc68a5cb9a7d8506f261cce839d83661593bf9fca6f2bcee106463cdb531a218",
       "characters": 4817,
-      "blocks": 86
+      "blocks": 86,
+      "pdf": {
+        "file": "pdf/36.pdf",
+        "filename": "36_臨終助念根源 補充選文.pdf",
+        "pages": 10,
+        "sha256": "b8b25659f70ed961381e3719c43eb5fbebd4bdd1993aac2489a5b5c9249fb7ba"
+      }
     },
     {
       "id": "38",

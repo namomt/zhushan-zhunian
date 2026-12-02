@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/reader.css">
   <script defer src="data/catalog.js"></script>
+  <script defer src="assets/reader-pinch.js"></script>
   <script defer src="assets/reader.js"></script>
 </head>
 <body>
@@ -48,7 +49,7 @@
     <div class="reading-wrap">
       <div id="message" role="status" aria-live="polite"></div>
       <div id="load-error" hidden><p id="error-text"></p><button type="button" id="retry">重新讀取</button></div>
-      <div class="article-tools"><span id="current-category"></span></div>
+      <div class="article-tools"><span id="current-category"></span><a id="download-pdf" class="download-pdf" hidden>下載 PDF</a></div>
       <nav class="page-controls" aria-label="大字分頁" hidden><button type="button" data-part-prev>上一頁</button><span data-part-indicator></span><button type="button" data-part-next>下一頁</button></nav>
       <article id="reading" tabindex="-1" aria-busy="true">
         <header class="article-heading"><h1 id="article-title">正在讀取篇目</h1><p id="article-byline"></p></header>
