@@ -7,6 +7,7 @@
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { /* Local storage can be unavailable in private/file mode. */ }
   const state = {size:24,theme:'system',positions:{},...saved};
   if (!state.positions || typeof state.positions !== 'object') state.positions = {};
+  reconcilePositions();
   state.size = clamp(state.size);
   if (!['system','light','dark'].includes(state.theme)) state.theme = 'system';
   let current = null, generation = 0, retryId = null, scrollTimer = null, restoring = false;
@@ -20,6 +21,15 @@
 
   function clamp(value) { const n = Number(value); return Number.isFinite(n) ? Math.min(200,Math.max(8,Math.round(n))) : 24; }
   function persist() { try { localStorage.setItem(KEY,JSON.stringify(state)); } catch (_) { /* Reading still works without persistence. */ } }
+  function reconcilePositions() {
+    if (!state.positionRevisions || typeof state.positionRevisions !== 'object' || Array.isArray(state.positionRevisions)) state.positionRevisions={};
+    for (const item of catalog || []) {
+      if (item.readingRevision && state.positionRevisions[item.id]!==item.readingRevision) {
+        delete state.positions[item.id];
+        state.positionRevisions[item.id]=item.readingRevision;
+      }
+    }
+  }
   function message(text) { $('message').textContent = text; }
   function isDarkTheme() {
     return state.theme === 'dark' || (state.theme === 'system' && systemTheme.matches);
@@ -72,10 +82,11 @@
     link.hidden=true;link.textContent='下載 PDF';link.removeAttribute('href');link.removeAttribute('download');link.removeAttribute('aria-label');
     const pdf=item?.pdf;
     if(!pdf || pdf.file!==`pdf/${item.id}.pdf`)return;
-    if(item.isReference && pdf.kind!=='reference-original')return;
-    link.href=pdf.file;link.download=pdf.filename;
-    link.textContent=item.isReference?'原始 PDF':'下載 PDF';
-    link.setAttribute('aria-label',`下載〈${item.title}〉${item.isReference?'原始 PDF':'PDF'}`);link.hidden=false;
+    if(item.isReference && !['reference-original','reference-word-export'].includes(pdf.kind))return;
+    const original=item.isReference && pdf.kind==='reference-original';
+    link.href=pdf.file+(pdf.sha256?'?v='+encodeURIComponent(pdf.sha256):'');link.download=pdf.filename;
+    link.textContent=original?'原始 PDF':'下載 PDF';
+    link.setAttribute('aria-label',`下載〈${item.title}〉${original?'原始 PDF':'PDF'}`);link.hidden=false;
   }
   function updateProgress() {
     const rect=$('reading').getBoundingClientRect();
@@ -98,7 +109,7 @@
     const fail=()=>{const entry=pending.get(id);if(!entry)return;clearTimeout(entry.timer);pending.delete(id);script.remove();reject(new Error('讀取失敗'));};
     const timer=setTimeout(fail,15000);
     pending.set(id,{promise,resolve,reject,timer});
-    script.src=item.file || `data/${id}.js`;
+    script.src=(item.file || `data/${id}.js`)+(item.data_sha256?'?v='+encodeURIComponent(item.data_sha256):'');
     script.async=true;script.onerror=fail;script.onload=()=>{if(!cache.has(id))fail();};
     document.head.append(script);
     return promise;

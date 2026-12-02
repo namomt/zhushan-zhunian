@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-02-supplementary-reference-v9",
-  "generated_at": "2026-12-02T09:09:09.856874+00:00",
+  "version": "2026-12-02-published-source-v10",
+  "generated_at": "2026-12-02T11:33:31.341865+00:00",
   "items": [
     {
       "id": "01",
@@ -698,25 +698,27 @@
     },
     {
       "id": "39",
-      "title": "念佛實用問答 課程增補版",
+      "title": "念佛實用問答",
       "byline": "淨宗法師 撰",
       "category": "補充參考書",
       "isReference": true,
       "file": "data/39.js",
       "jsonFile": "data/39.json",
-      "sourceFile": "39_念佛實用問答 課程增補版.docx",
-      "pdfFilename": "20260619-念佛實用問答.pdf",
-      "source_sha256": "b6145c497c92a8b62c9c7921fa3f2c3b8fed06506b6419d14e8d48246eb22347",
-      "data_sha256": "e616939e96085cd6d4a683a114baac32bbb58b7a98a6c66417ad0ce926c74bc2",
-      "characters": 85392,
-      "blocks": 1241,
+      "sourceFile": "20260317-15-念佛實用問答.docx",
+      "pdfFilename": "20260317-15-念佛實用問答_Word匯出版.pdf",
+      "source_sha256": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116",
+      "data_sha256": "19a0717be5ebce4c9566a9f42f8838d94f7d465116e5856c7c58fee587319834",
+      "characters": 40664,
+      "blocks": 549,
       "pdf": {
         "file": "pdf/39.pdf",
-        "filename": "20260619-念佛實用問答.pdf",
-        "pages": 130,
-        "sha256": "a5ed87b68134bf02a73362e04aeba077bf9d8cc306014381e1cf1ed99e4c1f91",
-        "kind": "reference-original"
-      }
+        "filename": "20260317-15-念佛實用問答_Word匯出版.pdf",
+        "pages": 62,
+        "sha256": "2be561e6c449b4f7a4e6d67238bcd03a0b6002e5d01893f7c836ae5a0d5f7bb2",
+        "kind": "reference-word-export",
+        "source_sha256": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116"
+      },
+      "readingRevision": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116"
     }
   ]
 }

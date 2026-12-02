@@ -16,7 +16,9 @@ for item in catalog['items']:
     seen.add(ident)
     if item.get('pdf'):
         pdf=item['pdf']
-        assert not item.get('isReference') or pdf.get('kind')=='reference-original',f'{ident} 補充參考書須標示為原始PDF'
+        assert not item.get('isReference') or pdf.get('kind') in ['reference-original','reference-word-export'],f'{ident} 補充參考書須標示PDF來源'
+        if pdf.get('kind')=='reference-word-export':
+            assert pdf.get('source_sha256')==item.get('source_sha256'),f'{ident} Word匯出PDF與網頁來源版本不符'
         assert pdf.get('file')==f'pdf/{ident}.pdf',f'{ident} PDF路徑與篇號不符'
         pdf_source=ROOT/pdf['file']
         assert pdf_source.is_file(),f'{ident} 缺少PDF檔案'
@@ -24,6 +26,8 @@ for item in catalog['items']:
     source=DATA/f'{ident}.json'
     doc=json.loads(source.read_text(encoding='utf-8-sig'))
     assert str(doc.get('id'))==ident and isinstance(doc.get('blocks'),list),f'{ident} 資料結構不完整'
+    if item.get('pdf',{}).get('kind')=='reference-word-export':
+        assert doc.get('metadata',{}).get('source_sha256')==item['pdf']['source_sha256'],f'{ident} 正文來源與PDF不同'
     for key in ['title','byline']:
         item[key]=doc.get(key,item.get(key,''))
     item['file']=f'data/{ident}.js';item['jsonFile']=f'data/{ident}.json'
