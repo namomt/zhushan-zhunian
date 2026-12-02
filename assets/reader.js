@@ -13,6 +13,7 @@
   let current = null, generation = 0, retryId = null, scrollTimer = null, restoring = false;
   let blockElements = [], lastPosition = {block:-1,ratio:0};
   let currentData=null,segments=[],segmentIndex=0,segmented=false;
+  let blockRoles=[];
   let zoomAnchor=null;
   let pinchController=null;
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -162,6 +163,34 @@
     if(block.type==='table')return (block.rows||[]).reduce((n,row)=>n+(row.cells||row).reduce((m,c)=>m+(c.blocks||[]).reduce((k,b)=>k+blockLength(b),0),0),0);
     return (block.runs||[{text:block.text||''}]).reduce((n,r)=>n+(typeof r==='string'?r:r.text||'').length,0);
   }
+  function readingRoles(data) {
+    const roles=[];
+    if(String(data.id)!=='39')return roles;
+    let question=null,inCase=false;
+    data.blocks.forEach((block,i)=>{
+      const text=(block.runs||[{text:block.text||''}]).map(r=>typeof r==='string'?r:r.text||'').join('');
+      const match=block.type==='heading' && text.match(/^\s*(\d+)\s*[、.．]?\s*問/);
+      if(match){question=Number(match[1]);inCase=false;roles[i]={kind:'question-heading',question};}
+      else if(block.type==='heading' && Number(block.level)===5 && question){inCase=true;roles[i]={kind:'case-heading',question};}
+      else if(block.type==='heading' && Number(block.level)<=4){question=null;inCase=false;}
+      else if(inCase)roles[i]={kind:'case-body',question};
+    });
+    roles.forEach((role,i)=>{if(role.kind.startsWith('case-'))role.end=roles[i+1]?.kind!=='case-body';});
+    return roles;
+  }
+  function decorateReadingBlock(node,role) {
+    if(!role)return;
+    node.classList.add(role.kind);
+    if(role.kind.startsWith('case-')) {
+      node.classList.add('case-block');
+      if(role.end)node.classList.add('case-end');
+      if(role.kind==='case-heading') {
+        const label=document.createElement('span');label.className='case-context';
+        label.textContent=`補充案例 · 第 ${role.question} 問`;
+        node.prepend(label);
+      }
+    }
+  }
   function requiresPages(){return !!currentData && state.size>=96 && currentData.blocks.reduce((n,b)=>n+blockLength(b),0)>18000;}
   function renderBody(anchor={block:-1,ratio:0},requestedPart=null) {
     segmented=requiresPages();segments=[];
@@ -169,7 +198,7 @@
     else segments=[{start:0,end:currentData.blocks.length}];
     segmentIndex=requestedPart===null?Math.max(0,segments.findIndex(x=>anchor.block>=x.start&&anchor.block<x.end)):Math.max(0,Math.min(segments.length-1,requestedPart));
     const range=segments[segmentIndex],fragment=document.createDocumentFragment();
-    currentData.blocks.slice(range.start,range.end).forEach((block,offset)=>{const i=range.start+offset,el=renderBlock(block);el.id=`b-${i}`;el.dataset.block=String(i);fragment.append(el);});
+    currentData.blocks.slice(range.start,range.end).forEach((block,offset)=>{const i=range.start+offset,el=renderBlock(block);el.id=`b-${i}`;el.dataset.block=String(i);decorateReadingBlock(el,blockRoles[i]);fragment.append(el);});
     $('article-body').replaceChildren(fragment);blockElements=[...$('article-body').children];
     $('article-body').dataset.segment=String(segmentIndex);$('article-body').dataset.segments=String(segments.length);
     document.querySelectorAll('.page-controls').forEach(el=>el.hidden=segments.length<2);
@@ -188,7 +217,7 @@
     const headings=currentData.blocks.map((block,i)=>({block,i})).filter(x=>x.block.type==='heading');
     $('open-outline').disabled=!headings.length;
     $('open-outline').title=headings.length?'跳到本篇的小節':'本篇沒有分節標題';
-    for(const {block,i} of headings) {const a=document.createElement('a');a.href=`#${current.id}:b-${i}`;a.textContent=(block.runs||[{text:block.text||''}]).map(r=>r.text||'').join('');a.dataset.level=String(Number(block.level||1)+1);a.addEventListener('click',e=>{e.preventDefault();$('outline').close();if(!$('b-'+i))renderBody({block:i,ratio:0});requestAnimationFrame(()=>{const node=$('b-'+i);node.scrollIntoView({block:'start',behavior:'auto'});node.tabIndex=-1;node.focus({preventScroll:true});savePosition();});});nav.append(a);}
+    for(const {block,i} of headings) {const a=document.createElement('a');a.href=`#${current.id}:b-${i}`;a.textContent=(block.runs||[{text:block.text||''}]).map(r=>r.text||'').join('');a.dataset.level=String(Number(block.level||1)+1);const role=blockRoles[i];if(role?.kind==='case-heading'){a.classList.add('outline-case');const label=document.createElement('span');label.className='case-context';label.textContent=`補充案例 · 第 ${role.question} 問`;a.prepend(label);}else if(role?.kind==='question-heading')a.classList.add('outline-question');a.addEventListener('click',e=>{e.preventDefault();$('outline').close();if(!$('b-'+i))renderBody({block:i,ratio:0});requestAnimationFrame(()=>{const node=$('b-'+i);node.scrollIntoView({block:'start',behavior:'auto'});node.tabIndex=-1;node.focus({preventScroll:true});savePosition();});});nav.append(a);}
   }
   function renderList() {
     const query=$('search').value.trim().normalize('NFKC').toLocaleLowerCase();const cat=$('category').value;
@@ -208,6 +237,7 @@
       if(!Array.isArray(data.blocks))throw new Error('資料格式不完整');
       current={...item,id};
       currentData=data;
+      blockRoles=readingRoles(data);
       $('article-title').textContent=data.title||item.title;$('article-byline').textContent=data.byline||item.byline||'';
       $('current-short').textContent=item.title;$('current-short').title=item.title;$('current-category').textContent=item.category;
       $('open-library').setAttribute('aria-label', `選擇文章，目前為${item.title}`);

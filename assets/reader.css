@@ -150,3 +150,18 @@ html.reader-pinching{overflow-anchor:none;scroll-behavior:auto}
 .article-tools{flex-wrap:wrap}
 .download-pdf{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;margin-left:auto;border:1px solid var(--line);border-radius:8px;font-size:20px;line-height:1.35;text-decoration:none;white-space:nowrap;background:var(--paper)}
 .download-pdf:hover{background:var(--selected)}
+
+/* Questions and their inline stories retain the original flat block anchors. */
+:root{--question-ink:#205a49;--question-line:#75a791;--case-ink:#79501d;--case-paper:#faf5e9;--case-line:#ad8041}
+:root[data-theme=dark]{--question-ink:#a9ddc5;--question-line:#629881;--case-ink:#edc487;--case-paper:#29271f;--case-line:#bd945e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--question-ink:#a9ddc5;--question-line:#629881;--case-ink:#edc487;--case-paper:#29271f;--case-line:#bd945e}}
+.reader-copy .question-heading{color:var(--question-ink);font-size:min(200px,calc(var(--reader-size)*1.12));font-weight:600;border-bottom:2px solid var(--question-line);padding-bottom:.45em;margin-top:1.65em}
+.reader-copy .case-block{background:var(--case-paper);border-inline-start:3px solid var(--case-line);padding-inline:clamp(10px,2vw,20px);margin:0}
+.reader-copy .case-heading{color:var(--case-ink);font-weight:600;margin-top:1em;padding-top:.7em;padding-bottom:.55em;border-radius:0 8px 0 0}
+.case-context{display:block;font-family:system-ui,"Microsoft JhengHei",sans-serif;font-size:clamp(16px,.72em,22px);font-weight:600;line-height:1.5;letter-spacing:0;white-space:normal;color:var(--case-ink);margin-bottom:.4em}
+.reader-copy .case-body{padding-top:.15em;padding-bottom:.6em}
+.reader-copy .case-end{padding-bottom:.8em;margin-bottom:1.25em;border-radius:0 0 8px 0}
+#outline-list .outline-question{color:var(--question-ink);font-weight:600}
+#outline-list .outline-case{color:var(--case-ink);background:var(--case-paper);border-inline-start:3px solid var(--case-line);padding-inline-start:20px}
+#outline-list .case-context{font-size:16px;margin-bottom:.2em}
+@media print{.reader-copy .question-heading{color:black;border-color:#666}.reader-copy .case-block{background:transparent;border-color:#666}.reader-copy .case-heading,.case-context{color:black}.reader-copy .question-heading,.reader-copy .case-heading{break-after:avoid}}
