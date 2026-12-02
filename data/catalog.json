@@ -714,11 +714,12 @@
         "file": "pdf/39.pdf",
         "filename": "20260317-15-念佛實用問答_Word匯出版.pdf",
         "pages": 76,
-        "sha256": "5801800b36047d6fc776e66c7206e74c5483fd1f2d0050e2811f0fd10798c52a",
+        "sha256": "95a45937d09790f596a31c11c4a19e38b993fc6b8391b7d4789645c70d4761a4",
         "kind": "reference-word-export",
         "source_sha256": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116",
-        "layout_sha256": "db7c6421283caacaf219fc4067e4680b66593d28178f1ec5429fbe3a6da3ae03",
-        "layout_version": "question-case-v1"
+        "layout_sha256": "5f805ad3bafed7c191d08cc560f7112b6b4694187e3999eabb6a914875c77612",
+        "layout_version": "question-case-monochrome-v2",
+        "print_mode": "monochrome"
       },
       "readingRevision": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116"
     }
