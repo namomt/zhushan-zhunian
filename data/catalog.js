@@ -713,10 +713,12 @@ window.READER_CATALOG={
       "pdf": {
         "file": "pdf/39.pdf",
         "filename": "20260317-15-念佛實用問答_Word匯出版.pdf",
-        "pages": 62,
-        "sha256": "2be561e6c449b4f7a4e6d67238bcd03a0b6002e5d01893f7c836ae5a0d5f7bb2",
+        "pages": 76,
+        "sha256": "5801800b36047d6fc776e66c7206e74c5483fd1f2d0050e2811f0fd10798c52a",
         "kind": "reference-word-export",
-        "source_sha256": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116"
+        "source_sha256": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116",
+        "layout_sha256": "db7c6421283caacaf219fc4067e4680b66593d28178f1ec5429fbe3a6da3ae03",
+        "layout_version": "question-case-v1"
       },
       "readingRevision": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116"
     }

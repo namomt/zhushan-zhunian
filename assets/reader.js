@@ -172,7 +172,7 @@
       const match=block.type==='heading' && text.match(/^\s*(\d+)\s*[、.．]?\s*問/);
       if(match){question=Number(match[1]);inCase=false;roles[i]={kind:'question-heading',question};}
       else if(block.type==='heading' && Number(block.level)===5 && question){inCase=true;roles[i]={kind:'case-heading',question};}
-      else if(block.type==='heading' && Number(block.level)<=4){question=null;inCase=false;}
+      else if(block.type==='heading' && Number(block.level)<=3){question=null;inCase=false;}
       else if(inCase)roles[i]={kind:'case-body',question};
     });
     roles.forEach((role,i)=>{if(role.kind.startsWith('case-'))role.end=roles[i+1]?.kind!=='case-body';});
