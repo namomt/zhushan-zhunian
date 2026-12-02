@@ -173,7 +173,7 @@
     for(const item of list) {if(item.category!==groupName){groupName=item.category;group=document.createElement('section');group.className='list-group';const h=document.createElement('h3');h.textContent=groupName;group.append(h);nav.append(group);}const link=document.createElement('a');link.className='doc-link';link.href=`#${item.id}`;link.dataset.id=item.id;if(current?.id===item.id)link.setAttribute('aria-current','page');const number=document.createElement('span');number.className='doc-number';number.textContent=item.id;const title=document.createElement('span');title.className='doc-title';title.textContent=item.title;link.append(number,title);if(item.byline){const by=document.createElement('small');by.textContent=item.byline;link.append(by);}link.addEventListener('click',e=>{e.preventDefault();$('library').close();selectItem(item.id,true,true);});group.append(link);}
     $('result-count').textContent=`共 ${list.length} 份`;$('empty-results').hidden=!!list.length;$('clear-search').hidden=!$('search').value;
   }
-  async function selectItem(id,changeHash=false,focus=false) {
+  async function selectItem(id,changeHash=false,focus=false,restoreSaved=true) {
     id=String(id);const item=catalog.find(x=>String(x.id)===id);
     if(!item){message('這個篇目不存在，請從選篇清單重新選擇。');return;}
     savePosition();const token=++generation;retryId=id;
@@ -187,7 +187,7 @@
       $('current-short').textContent=item.title;$('current-short').title=item.title;$('current-category').textContent=item.category;
       $('open-library').setAttribute('aria-label', `選擇文章，目前為${item.title}`);
       document.title=`${item.title}｜竹山助念課程`;
-      const anchor=state.positions[id]||{block:-1,ratio:0};
+      const anchor=(restoreSaved && state.positions[id])||{block:-1,ratio:0};
       renderBody(anchor);renderList();
       const index=catalog.indexOf(item);$('previous').disabled=index===0;$('next').disabled=index===catalog.length-1;
       $('reading').setAttribute('aria-busy','false');message('');state.lastId=id;persist();
@@ -196,7 +196,7 @@
       if(focus)$('reading').focus({preventScroll:true});
       requestAnimationFrame(()=>{restorePosition(anchor);lastPosition=anchor;});
       // After the bundled font swaps in, retain the same paragraph position.
-      document.fonts?.ready.then(()=>{if(token===generation && current?.id===id)restorePosition(state.positions[id]||anchor);});
+      document.fonts?.ready.then(()=>{if(token===generation && current?.id===id)restorePosition((restoreSaved && state.positions[id])||anchor);});
     } catch(error) {
       if(token!==generation)return;
       $('reading').setAttribute('aria-busy','false');message('');$('load-error').hidden=false;
@@ -248,6 +248,8 @@
   addEventListener('scroll',()=>{updateProgress();clearTimeout(scrollTimer);scrollTimer=setTimeout(savePosition,220);},{passive:true});
   addEventListener('pagehide',savePosition);
   renderList();
-  const initial=location.hash.slice(1).split(':')[0]||state.lastId||catalog[0].id;
-  selectItem(catalog.some(x=>x.id===initial)?initial:catalog[0].id);
+  const requested=location.hash.slice(1).split(':')[0];
+  const initial=catalog.some(x=>x.id===requested)?requested:catalog[0].id;
+  if(requested && requested!==initial)history.replaceState({id:initial},'',`#${initial}`);
+  selectItem(initial,false,false,requested===initial);
 })();

@@ -1,6 +1,6 @@
 window.READER_CATALOG={
-  "version": "2026-12-01-responsive-data-v2",
-  "generated_at": "2026-12-01T11:21:59.075820+00:00",
+  "version": "2026-12-02-published-content-v6",
+  "generated_at": "2026-12-02T09:09:09.856874+00:00",
   "items": [
     {
       "id": "01",
@@ -453,66 +453,6 @@ window.READER_CATALOG={
       "blocks": 43
     },
     {
-      "id": "31",
-      "title": "一貫道信眾助念開示範例",
-      "byline": "原稿未署名",
-      "category": "開示範例與補充",
-      "isReference": false,
-      "file": "data/31.js",
-      "jsonFile": "data/31.json",
-      "sourceFile": "31_一貫道信眾助念開示範例.docx",
-      "pdfFilename": "31_一貫道信眾助念開示範例.pdf",
-      "source_sha256": "ed29cf7d44c06ac3ca7b4577e08fe8024e236ffce9d7dc57901e42c505ae20c7",
-      "data_sha256": "173b175b423aaaad8e41758682805fb4e5f35b01ad50c0210522fbaa1d0441ef",
-      "characters": 3340,
-      "blocks": 27
-    },
-    {
-      "id": "32",
-      "title": "助念開示講稿",
-      "byline": "原稿未署名",
-      "category": "開示範例與補充",
-      "isReference": false,
-      "file": "data/32.js",
-      "jsonFile": "data/32.json",
-      "sourceFile": "32_助念開示講稿.docx",
-      "pdfFilename": "32_助念開示講稿.pdf",
-      "source_sha256": "abe16c56802eb64309429fc508fa56e82ed0c379515031528f90984a3af0b62c",
-      "data_sha256": "6cca1d1dd20f2882b450338659f694df1362998d0861266a3fe649084fe436ea",
-      "characters": 5285,
-      "blocks": 38
-    },
-    {
-      "id": "33",
-      "title": "重字解 提問補充",
-      "byline": "原稿未署名",
-      "category": "開示範例與補充",
-      "isReference": false,
-      "file": "data/33.js",
-      "jsonFile": "data/33.json",
-      "sourceFile": "33_重字解 提問補充.docx",
-      "pdfFilename": "33_重字解 提問補充.pdf",
-      "source_sha256": "8b8c477d29b2bd1889453c56e8bbc55d9c4017a2c02f0e145a2d39f41270b9f3",
-      "data_sha256": "05f9e624a75ca99bbc183a83d7ad61aa75014160c982345ffb790a1d6240cc88",
-      "characters": 964,
-      "blocks": 10
-    },
-    {
-      "id": "34",
-      "title": "提升自我無止境 既有解說問答",
-      "byline": "原稿未署名",
-      "category": "開示範例與補充",
-      "isReference": false,
-      "file": "data/34.js",
-      "jsonFile": "data/34.json",
-      "sourceFile": "34_提升自我無止境 既有解說問答.docx",
-      "pdfFilename": "34_提升自我無止境 既有解說問答.pdf",
-      "source_sha256": "b175c0846dc3b1da49a9251a659fc949a35ec51d902576d9cf694b589c994bfc",
-      "data_sha256": "69cffd17c90001f0195b53029ae93f6be7a2a8df237d4429bbb4166923d536db",
-      "characters": 3761,
-      "blocks": 59
-    },
-    {
       "id": "35",
       "title": "居士能做弘法的事嗎 既有解說問答",
       "byline": "原稿未署名",
@@ -541,21 +481,6 @@ window.READER_CATALOG={
       "data_sha256": "fc68a5cb9a7d8506f261cce839d83661593bf9fca6f2bcee106463cdb531a218",
       "characters": 4817,
       "blocks": 86
-    },
-    {
-      "id": "37",
-      "title": "善導和尚所發明 課程草綱",
-      "byline": "原稿未署名",
-      "category": "開示範例與補充",
-      "isReference": false,
-      "file": "data/37.js",
-      "jsonFile": "data/37.json",
-      "sourceFile": "37_善導和尚所發明 課程草綱.docx",
-      "pdfFilename": "37_善導和尚所發明 課程草綱.pdf",
-      "source_sha256": "5198776131b3a1d4cea5f0401022a414c1fc98e1872d4a3d9fdee1f7b282bb90",
-      "data_sha256": "1457c0042c54225d219e825ca248ea92a30a0fba79ab10e250bf9bed9e5eb021",
-      "characters": 3173,
-      "blocks": 62
     },
     {
       "id": "38",
