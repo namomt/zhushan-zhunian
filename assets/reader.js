@@ -12,14 +12,30 @@
   let current = null, generation = 0, retryId = null, scrollTimer = null, restoring = false;
   let blockElements = [], lastPosition = {block:-1,ratio:0};
   let currentData=null,segments=[],segmentIndex=0,segmented=false;
-  let settingsAnchor=null,zoomAnchor=null;
+  let zoomAnchor=null;
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const cache = new Map(), pending = new Map();
   const headerHeight = () => document.querySelector('.app-bar').getBoundingClientRect().height;
 
   function clamp(value) { const n = Number(value); return Number.isFinite(n) ? Math.min(200,Math.max(8,Math.round(n))) : 24; }
   function persist() { try { localStorage.setItem(KEY,JSON.stringify(state)); } catch (_) { /* Reading still works without persistence. */ } }
   function message(text) { $('message').textContent = text; }
-  function applyTheme(value) { state.theme=value; if (value==='system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=value; $('theme').value=value; persist(); }
+  function isDarkTheme() {
+    return state.theme === 'dark' || (state.theme === 'system' && systemTheme.matches);
+  }
+  function updateThemeButton() {
+    const label = isDarkTheme() ? '切換為日間模式' : '切換為夜間模式';
+    $('theme-icon').textContent = isDarkTheme() ? '☀︎' : '☾';
+    $('toggle-theme').setAttribute('aria-label', label);
+    $('toggle-theme').title = label;
+  }
+  function applyTheme(value) {
+    state.theme = value;
+    if (value === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = value;
+    updateThemeButton();
+    persist();
+  }
   function capturePosition() {
     if (!current || !blockElements.length) return {block:-1,ratio:0};
     if(scrollY<12)return segmentIndex>0?{block:segments[segmentIndex].start,ratio:0,atTop:true}:{block:-1,ratio:0};
@@ -169,6 +185,7 @@
       currentData=data;
       $('article-title').textContent=data.title||item.title;$('article-byline').textContent=data.byline||item.byline||'';
       $('current-short').textContent=item.title;$('current-short').title=item.title;$('current-category').textContent=item.category;
+      $('open-library').setAttribute('aria-label', `選擇文章，目前為${item.title}`);
       document.title=`${item.title}｜竹山助念課程`;
       const anchor=state.positions[id]||{block:-1,ratio:0};
       renderBody(anchor);renderList();
@@ -206,13 +223,21 @@
   $('zoom').addEventListener('toggle',e=>{const open=e.newState==='open';$('open-zoom').setAttribute('aria-expanded',String(open));if(!open)zoomAnchor=null;});
   for(const event of ['pointerdown','keydown'])$('font-slider').addEventListener(event,()=>{zoomAnchor=capturePosition();});
   addEventListener('resize',()=>{if($('zoom').matches(':popover-open'))positionZoom();});
-  $('open-settings').addEventListener('click',()=>{closeZoom();settingsAnchor=capturePosition();$('settings').showModal();restorePosition(settingsAnchor);});
-  $('settings').addEventListener('close',()=>{const anchor=settingsAnchor;settingsAnchor=null;if(anchor)requestAnimationFrame(()=>restorePosition(anchor));});
+  $('toggle-theme').addEventListener('click', () => {
+    closeZoom();
+    applyTheme(isDarkTheme() ? 'light' : 'dark');
+  });
+  systemTheme.addEventListener('change', updateThemeButton);
+  const bar = document.querySelector('.app-bar');
+  const barObserver = new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--bar-height', `${bar.getBoundingClientRect().height}px`);
+    if ($('zoom').matches(':popover-open')) positionZoom();
+  });
+  barObserver.observe(bar);
   $('open-outline').addEventListener('click',()=>{closeZoom();$('outline').showModal();});
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
-  for(const id of ['library','settings','outline'])closeOnOutside($(id));
+  for(const id of ['library','outline'])closeOnOutside($(id));
   $('font-slider').addEventListener('input',e=>changeSize(e.target.value));
-  $('theme').addEventListener('change',e=>applyTheme(e.target.value));
   $('retry').addEventListener('click',()=>selectItem(retryId,true,true));
   document.querySelectorAll('[data-part-prev]').forEach(el=>el.addEventListener('click',()=>turnPart(-1)));
   document.querySelectorAll('[data-part-next]').forEach(el=>el.addEventListener('click',()=>turnPart(1)));

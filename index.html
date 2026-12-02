@@ -14,12 +14,13 @@
 <body>
   <a class="skip-link" href="#reading">跳到正文</a>
   <header class="app-bar">
-    <button type="button" id="open-library" aria-controls="library" aria-expanded="false" aria-haspopup="dialog">選篇</button>
-    <div class="current-title" id="current-short">閱讀</div>
+    <button type="button" id="open-library" class="current-title" aria-label="選擇文章" aria-controls="library" aria-expanded="false" aria-haspopup="dialog" title="選擇文章">
+      <span id="current-short">閱讀</span><span class="title-chevron" aria-hidden="true">⌄</span>
+    </button>
     <nav class="toolbar-actions" aria-label="閱讀工具">
       <button type="button" id="open-outline" aria-haspopup="dialog">段落</button>
       <button type="button" id="open-zoom" popovertarget="zoom" aria-haspopup="dialog" aria-expanded="false">縮放</button>
-      <button type="button" id="open-settings" aria-haspopup="dialog">設定</button>
+      <button type="button" id="toggle-theme" aria-label="切換為夜間模式" title="切換為夜間模式"><span id="theme-icon" aria-hidden="true">☾</span></button>
     </nav>
     <progress id="reading-progress" value="0" max="100" aria-label="本篇閱讀進度"></progress>
   </header>
@@ -62,12 +63,6 @@
     <div class="zoom-caption"><label for="font-slider">文字大小</label><output id="font-size" for="font-slider">24px</output></div>
     <input id="font-slider" type="range" min="8" max="200" step="1" value="24" aria-label="文字大小，8至200px">
   </div>
-
-  <dialog id="settings" aria-labelledby="settings-title">
-    <div class="panel-head"><h2 id="settings-title">設定</h2><button type="button" data-close="settings">關閉</button></div>
-    <label for="theme">畫面</label>
-    <select id="theme"><option value="system">跟隨系統</option><option value="light">明亮</option><option value="dark">夜間</option></select>
-  </dialog>
 
   <dialog id="outline" aria-labelledby="outline-title"><div class="panel-head"><h2 id="outline-title">本篇段落</h2><button type="button" data-close="outline">關閉</button></div><nav id="outline-list" aria-label="跳到段落"></nav></dialog>
   <noscript><p class="noscript">這個閱讀入口需要啟用 JavaScript 才能選取篇目。也可以使用附另套教材的 Word 或 PDF 閱讀。</p></noscript>
