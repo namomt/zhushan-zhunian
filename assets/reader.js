@@ -69,11 +69,13 @@
   }
   function updateDownload(item=null) {
     const link=$('download-pdf');
-    link.hidden=true;link.removeAttribute('href');link.removeAttribute('download');link.removeAttribute('aria-label');
+    link.hidden=true;link.textContent='下載 PDF';link.removeAttribute('href');link.removeAttribute('download');link.removeAttribute('aria-label');
     const pdf=item?.pdf;
-    if(!pdf || item.isReference || pdf.file!==`pdf/${item.id}.pdf`)return;
+    if(!pdf || pdf.file!==`pdf/${item.id}.pdf`)return;
+    if(item.isReference && pdf.kind!=='reference-original')return;
     link.href=pdf.file;link.download=pdf.filename;
-    link.setAttribute('aria-label',`下載〈${item.title}〉PDF`);link.hidden=false;
+    link.textContent=item.isReference?'原始 PDF':'下載 PDF';
+    link.setAttribute('aria-label',`下載〈${item.title}〉${item.isReference?'原始 PDF':'PDF'}`);link.hidden=false;
   }
   function updateProgress() {
     const rect=$('reading').getBoundingClientRect();

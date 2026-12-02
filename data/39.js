@@ -6,10 +6,10 @@
     "id":"39",
     "title":"念佛實用問答 課程增補版",
     "byline":"淨宗法師 撰",
-    "category":"電子參考書",
+    "category":"補充參考書",
     "isReference":true,
     "sourceFile":"39_念佛實用問答 課程增補版.docx",
-    "pdfFilename":null,
+    "pdfFilename":"20260619-念佛實用問答.pdf",
     "source_sha256":"b6145c497c92a8b62c9c7921fa3f2c3b8fed06506b6419d14e8d48246eb22347"
   },
   "blocks":[

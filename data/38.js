@@ -6,10 +6,10 @@
     "id":"38",
     "title":"善終手冊",
     "byline":"《善終手冊》",
-    "category":"電子參考書",
+    "category":"補充參考書",
     "isReference":true,
     "sourceFile":"38_善終手冊.docx",
-    "pdfFilename":null,
+    "pdfFilename":"20260317-15-善終手冊.pdf",
     "source_sha256":"cc15286b4546d4a87e058c5c0ecfe83e8979e770a79bbea0289ea752b12f53ee"
   },
   "blocks":[

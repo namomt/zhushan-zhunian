@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02-reader-v7",
+  "version": "2026-12-02-supplementary-reference-v9",
   "generated_at": "2026-12-02T09:09:09.856874+00:00",
   "items": [
     {
@@ -678,61 +678,45 @@
       "id": "38",
       "title": "善終手冊",
       "byline": "《善終手冊》",
-      "category": "電子參考書",
+      "category": "補充參考書",
       "isReference": true,
       "file": "data/38.js",
       "jsonFile": "data/38.json",
       "sourceFile": "38_善終手冊.docx",
-      "pdfFilename": null,
+      "pdfFilename": "20260317-15-善終手冊.pdf",
       "source_sha256": "cc15286b4546d4a87e058c5c0ecfe83e8979e770a79bbea0289ea752b12f53ee",
-      "data_sha256": "68f8bf6fd86f690a9d258be928b57f7e0f8a2ee1dba968ee45c6e9da340bbb8b",
+      "data_sha256": "d96a24c1d865ef32438a9e87ea573cf39927d1605c26e28f3642f93568334168",
       "characters": 49145,
-      "blocks": 651
+      "blocks": 651,
+      "pdf": {
+        "file": "pdf/38.pdf",
+        "filename": "20260317-15-善終手冊.pdf",
+        "pages": 77,
+        "sha256": "cf0237645fd0baa0bf93e610b1339a16b3507c38e25c7065d988928d657ae072",
+        "kind": "reference-original"
+      }
     },
     {
       "id": "39",
       "title": "念佛實用問答 課程增補版",
       "byline": "淨宗法師 撰",
-      "category": "電子參考書",
+      "category": "補充參考書",
       "isReference": true,
       "file": "data/39.js",
       "jsonFile": "data/39.json",
       "sourceFile": "39_念佛實用問答 課程增補版.docx",
-      "pdfFilename": null,
+      "pdfFilename": "20260619-念佛實用問答.pdf",
       "source_sha256": "b6145c497c92a8b62c9c7921fa3f2c3b8fed06506b6419d14e8d48246eb22347",
-      "data_sha256": "99345d5a72e018ae6ddb2c1b9897c4992db39f9caab2d125b2c2107eca4d588a",
+      "data_sha256": "e616939e96085cd6d4a683a114baac32bbb58b7a98a6c66417ad0ce926c74bc2",
       "characters": 85392,
-      "blocks": 1241
-    },
-    {
-      "id": "40",
-      "title": "念佛感應錄第三集",
-      "byline": "淨宗法師 編",
-      "category": "電子參考書",
-      "isReference": true,
-      "file": "data/40.js",
-      "jsonFile": "data/40.json",
-      "sourceFile": "40_念佛感應錄第三集.docx",
-      "pdfFilename": null,
-      "source_sha256": "9eb1f1fab0ce2a32982da6e94a38759b51a81cf8ab5e4d2133a1b1c8c1989e65",
-      "data_sha256": "bd51eb245ecf8fef2ca595c6ecee3b3be4bca2ad56cbec5f5c1ac4e67dde7c43",
-      "characters": 146042,
-      "blocks": 2252
-    },
-    {
-      "id": "41",
-      "title": "往生要集",
-      "byline": "天臺首楞嚴院沙門源信大師（942-1017）撰",
-      "category": "電子參考書",
-      "isReference": true,
-      "file": "data/41.js",
-      "jsonFile": "data/41.json",
-      "sourceFile": "41_往生要集 源信上人.docx",
-      "pdfFilename": null,
-      "source_sha256": "fcf72b2f0cb92f639b9d5fccba4285ebe774b236cdae4b447213e4f4fe188e88",
-      "data_sha256": "0af22b137526ebc9f552a1c074e8c7f5c4aa098e2bdc4db7b3211022c81be201",
-      "characters": 94911,
-      "blocks": 631
+      "blocks": 1241,
+      "pdf": {
+        "file": "pdf/39.pdf",
+        "filename": "20260619-念佛實用問答.pdf",
+        "pages": 130,
+        "sha256": "a5ed87b68134bf02a73362e04aeba077bf9d8cc306014381e1cf1ed99e4c1f91",
+        "kind": "reference-original"
+      }
     }
   ]
 }
