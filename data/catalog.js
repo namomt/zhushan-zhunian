@@ -707,9 +707,9 @@ window.READER_CATALOG={
       "sourceFile": "20260317-15-念佛實用問答.docx",
       "pdfFilename": "20260317-15-念佛實用問答_Word匯出版.pdf",
       "source_sha256": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116",
-      "data_sha256": "19a0717be5ebce4c9566a9f42f8838d94f7d465116e5856c7c58fee587319834",
-      "characters": 40664,
-      "blocks": 549,
+      "data_sha256": "ab09443ee2633674bda281ad951f0b3388d354dcec7846138003dda8b8a5a271",
+      "characters": 112716,
+      "blocks": 1530,
       "pdf": {
         "file": "pdf/39.pdf",
         "filename": "20260317-15-念佛實用問答_Word匯出版.pdf",
@@ -721,7 +721,7 @@ window.READER_CATALOG={
         "layout_version": "a4-v4-question-case-rules-v1",
         "print_mode": "monochrome"
       },
-      "readingRevision": "19fdd5f878718cc793880444eb3be6141b4190057e74bac5f875331be8585116"
+      "readingRevision": "08f8bd197218460c8adb19924c7350519ecf131c56a04dc208c209a9360c3e94"
     }
   ]
 };

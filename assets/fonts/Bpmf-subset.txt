@@ -1,0 +1,1 @@
+2026-12-18 教材用字型由 BpmfGenRyuMin-M.ttf 擷取本文所需字形、改名並轉換為 WOFF。授權、作者與聲明見同資料夾 Bpmf-*.txt。

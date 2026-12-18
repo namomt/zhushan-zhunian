@@ -165,3 +165,13 @@ html.reader-pinching{overflow-anchor:none;scroll-behavior:auto}
 #outline-list .outline-case{color:var(--case-ink);background:var(--case-paper);border-inline-start:3px solid var(--case-line);padding-inline-start:20px}
 #outline-list .case-context{font-size:16px;margin-bottom:.2em}
 @media print{.reader-copy .question-heading{color:black;border-color:#666}.reader-copy .case-block{background:transparent;border-color:#666}.reader-copy .case-heading,.case-context{color:black}.reader-copy .question-heading,.reader-copy .case-heading{break-after:avoid}}
+
+@font-face{font-family:ZNSReadingBpmf;src:url("fonts/ZNSReadingBpmf.woff") format("woff");font-display:swap;font-weight:100 900}
+.reader-copy .verse-unit{display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere;text-indent:0}
+.reader-copy .case-bpmf{font-family:ZNSReadingBpmf,"ㄅ源流注音明體 M",serif;font-weight:400;color:#b62221}
+.reader-copy .case-body:is(.case-note,.case-continuation){--indent:min(2em,32vw);padding-inline-start:calc(clamp(10px,2vw,20px) + var(--indent))}
+.reader-copy .case-body.case-note{text-indent:calc(-1 * var(--indent))}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .reader-copy .case-bpmf{color:#ff9990}}
+:root[data-theme="dark"] .reader-copy .case-bpmf{color:#ff9990}
+
+.reader-copy .story-link{color:var(--accent);text-underline-offset:.2em;word-break:normal}

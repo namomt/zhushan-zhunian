@@ -86,8 +86,8 @@
     if(item.isReference && !['reference-original','reference-word-export'].includes(pdf.kind))return;
     const original=item.isReference && pdf.kind==='reference-original';
     link.href=pdf.file+(pdf.sha256?'?v='+encodeURIComponent(pdf.sha256):'');link.download=pdf.filename;
-    link.textContent=original?'原始 PDF':'下載 PDF';
-    link.setAttribute('aria-label',`下載〈${item.title}〉${original?'原始 PDF':'PDF'}`);link.hidden=false;
+    link.textContent=item.id==='39' && pdf.pages===82?'原版 PDF（82 頁）':original?'原始 PDF':'下載 PDF';
+    link.setAttribute('aria-label',`下載〈${item.title}〉${link.textContent.replace(/^下載 /,'')}`);link.hidden=false;
   }
   function updateProgress() {
     const rect=$('reading').getBoundingClientRect();
@@ -127,12 +127,26 @@
         if(piece==='—'){const br=document.createElement('wbr');br.className='breakable-mark';element.append(br);}
       }
       const wrap=(tag,className)=>{const el=document.createElement(tag);if(className)el.className=className;el.append(element);element=el;};
+      if(run.bpmf)wrap('span','case-bpmf');
       if(run.italic)wrap('em');
       if(run.bold)wrap('strong');
       if(run.quote)wrap('span','scripture');
       if(run.superscript)wrap('sup');
       if(run.subscript)wrap('sub');
       if(run.href && /^(https?:\/\/|mailto:|#)/i.test(run.href)) {const a=document.createElement('a');a.href=run.href;if(!run.href.startsWith('#')){a.target='_blank';a.rel='noopener noreferrer';}a.append(element);element=a;}
+      if(Number.isInteger(run.jump)){
+        const a=document.createElement('a');
+        a.href='#b-'+run.jump;
+        a.className='story-link';
+        a.addEventListener('click',e=>{
+          e.preventDefault();
+          const id='b-'+run.jump;
+          if(!$(id))renderBody({block:run.jump,ratio:0});
+          const target=$(id);
+          if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});savePosition();}
+        });
+        a.append(element);element=a;
+      }
       target.append(element);
     }
   }
@@ -148,10 +162,24 @@
     } else {
       const tag=block.type==='heading'?`h${Math.min(6,Math.max(2,Number(block.level||1)+1))}`:block.type==='quote'?'blockquote':'p';
       node=document.createElement(tag);
+      if(block.note)node.classList.add('case-note');
+      if(block.continuation)node.classList.add('case-continuation');
       if(block.type==='list')node.classList.add('list-paragraph');
       if(block.style==='Source')node.classList.add('source-paragraph');
       if(block.prefix)node.append(document.createTextNode(block.prefix));
-      addRuns(node,block.runs||[{text:block.text||''}]);
+      if(block.note && block.text.includes('\n')){
+        let chunk=document.createElement('span');
+        chunk.className='verse-unit';
+        const flush=()=>{if(chunk.childNodes.length)node.append(chunk);chunk=document.createElement('span');chunk.className='verse-unit';};
+        for(const run of block.runs){
+          for(const s of run.text.split(/([\u3000 \n]+)/)){
+            if(!s)continue;
+            if(/^[\u3000 \n]/.test(s)){flush();node.append(document.createTextNode(s));}
+            else addRuns(chunk,[{...run,text:s}]);
+          }
+        }
+        flush();
+      }else addRuns(node,block.runs||[{text:block.text||''}]);
       if(block.blocks)for(const inner of block.blocks)node.append(renderBlock(inner));
     }
     if(block.objects?.some(object=>object.type==='pict' && object.children?.includes('rect'))) {
@@ -173,7 +201,7 @@
       if(match){question=Number(match[1]);inCase=false;roles[i]={kind:'question-heading',question};}
       else if(block.type==='heading' && Number(block.level)===5 && question){inCase=true;roles[i]={kind:'case-heading',question};}
       else if(block.type==='heading' && Number(block.level)<=3){question=null;inCase=false;}
-      else if(inCase)roles[i]={kind:'case-body',question};
+      else if(inCase && block.story)roles[i]={kind:'case-body',question};
     });
     roles.forEach((role,i)=>{if(role.kind.startsWith('case-'))role.end=roles[i+1]?.kind!=='case-body';});
     return roles;
